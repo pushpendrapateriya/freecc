@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AetherImage | Image Search Abstraction Layer</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔍</text></svg>">
+</head>
+<body>
+  <div class="bg-glow"></div>
+  
+  <div class="app-container">
+    <header class="app-header">
+      <div class="logo">
+        <span class="logo-icon">✨</span>
+        <h1>AetherImage</h1>
+      </div>
+      <p class="tagline">A premium full-stack image search abstraction engine</p>
+    </header>
+
+    <main class="app-grid">
+      <!-- Left Column: Search Panel and API Explorer -->
+      <section class="control-panel">
+        <!-- Search Card -->
+        <div class="glass-card search-card">
+          <h2>Search Engine</h2>
+          <form id="search-form">
+            <div class="search-input-wrapper">
+              <input type="text" id="search-input" placeholder="Type query (e.g., lolcats funny)..." autocomplete="off" required>
+              <button type="submit" class="btn-search" aria-label="Perform search">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              </button>
+            </div>
+          </form>
+
+          <div class="history-container">
+            <h3>Recent Searches</h3>
+            <div id="recent-queries" class="recent-list">
+              <div class="loader-small"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- API Explorer Card -->
+        <div class="glass-card api-card">
+          <h2>API Sandbox</h2>
+          <p class="api-desc">Interact with the abstraction endpoints directly from your browser or tools.</p>
+          
+          <div class="api-endpoints">
+            <div class="endpoint-item">
+              <div class="endpoint-header">
+                <span class="badge get">GET</span>
+                <code>/query/:term?page=N</code>
+              </div>
+              <p>Performs an image search. Supports <code>page</code> and <code>offset</code>.</p>
+              <div class="api-links">
+                <a href="/query/cat%20funny?page=1" target="_blank" class="btn-api-link" id="link-query-api">Try Endpoint</a>
+                <button class="btn-copy" data-url="/query/cat%20funny?page=1" aria-label="Copy endpoint URL">Copy</button>
+              </div>
+            </div>
+
+            <div class="endpoint-item">
+              <div class="endpoint-header">
+                <span class="badge get">GET</span>
+                <code>/recent</code>
+              </div>
+              <p>Gets a list of the 10 most recently submitted search strings.</p>
+              <div class="api-links">
+                <a href="/recent" target="_blank" class="btn-api-link">Try Endpoint</a>
+                <button class="btn-copy" data-url="/recent" aria-label="Copy endpoint URL">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Results Area -->
+      <section class="results-panel">
+        <div class="results-header">
+          <h2>Results <span id="search-title-term" class="gradient-text"></span></h2>
+          <div class="pagination-controls" id="pagination" style="display: none;">
+            <button id="btn-prev" class="btn-nav" disabled>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <span id="page-indicator">Page 1</span>
+            <button id="btn-next" class="btn-nav">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Initial state placeholder / Loader / Grid -->
+        <div id="status-container" class="status-box">
+          <div class="search-art">🔍</div>
+          <h3>Find Stunning Visuals</h3>
+          <p>Enter a query in the search engine or click one of the recent searches to begin fetching image metadata.</p>
+        </div>
+
+        <div id="image-grid" class="image-grid" style="display: none;"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Built with native <span>Node.js</span>, <span>HTML5</span> & <span>Vanilla CSS</span>.</p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast">URL Copied to Clipboard!</div>
+  
+  <script src="app.js"></script>
+</body>
+</html>
